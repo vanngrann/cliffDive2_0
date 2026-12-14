@@ -45,10 +45,15 @@ function drawTrophyCase(){
   txt(`${achCount()} / ${ACHIEVEMENTS.length}`,200,-270,26,MARK,ORANGE);
   txt(`${ACH.life.dives} dives so far`,-20,-236,18,HAND,'#777');
   ACHIEVEMENTS.forEach((ac,i)=>{
-    const col=i%3,row=Math.floor(i/3),x=-430+col*292,y=-190+row*62,got=!!ACH.unlocked[ac.id];
+    const col=i%3,row=Math.floor(i/3),x=-430+col*292,y=-200+row*56,got=!!ACH.unlocked[ac.id];
     drawTrophyIcon(x+20,y+2,1.1,'#ffd54a',!got);
     txt(ac.title,x+48,y-8,20,MARK,got?INK:'#b0b0b0','left');
-    txt(ac.desc,x+48,y+16,16,HAND,got?'#555':'#b0b0b0','left');
+    txt(ac.desc,x+48,y+14,16,HAND,got?'#555':'#9a9a9a','left');
+    const pr=got?null:achProgress(ac);
+    if(pr&&pr[0]>0){const bw=130,f=Math.min(1,pr[0]/pr[1]);
+      ctx.fillStyle='rgba(255,213,74,0.85)';ctx.fillRect(x+48,y+27,bw*f,6);
+      ink('#b0b0b0',1.2);path(rectPts(x+48,y+27,bw,6),0.4,1700+i,true);ctx.stroke();
+      txt(`${Math.floor(pr[0])}/${pr[1]}`,x+48+bw+8,y+30,14,HAND,'#888','left');}
   });
   txt('press SPACE or tap to close',0,292,20,MARK,ORANGE);
   ctx.restore();

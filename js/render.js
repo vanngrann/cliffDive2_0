@@ -13,7 +13,12 @@ function drawPaper(){
   ctx.strokeStyle='rgba(230,120,120,0.45)';ctx.beginPath();ctx.moveTo(48,0);ctx.lineTo(48,H);ctx.stroke();
 }
 function drawSky(){
-  drawSun();
+  const s=Math.min(1,W/640);
+  // sun (always daytime)
+  const sxp=W*0.62,syp=78*s;
+  ink('#e0a100',2.5);
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2;wline([[sxp+Math.cos(a)*36*s,syp+Math.sin(a)*36*s],[sxp+Math.cos(a)*50*s,syp+Math.sin(a)*50*s]],0.8,300+i);}
+  wcircle(sxp,syp,26*s,1.5,310,'#ffe27a');
   // clouds (parallax)
   for(let i=0;i<clouds.length;i++){
     const [cx,cy,sc,bird]=clouds[i];const X=sx(cx)+(i%2?-W*0.25:0),Y=H-(cy-camB*0.5)*ppm;
@@ -152,8 +157,9 @@ function drawDiver(){
 }
 function drawHUD(){
   const s=Math.min(1,W/640);
+  const line2=`try ${G.dive} of ${TRIES} · ${fmt(G.points)} pts · best ${G.best?G.best+' m':'—'}`;
   txt(`${G.H} m`,58,34*s+6,34*s,MARK,INK,'left');
-  txt(`try ${G.dive} of ${TRIES} · ${fmt(G.points)} pts · best ${G.best?G.best+' m':'—'}`,60,68*s+6,19*s,HAND,'#555','left');
+  txt(line2,60,68*s+6,19*s,HAND,'#555','left');
   txt('R = restart',60,92*s+6,14*s,HAND,'#999','left');
 }
 function drawSticky(){
@@ -231,7 +237,6 @@ function render(){
   if(!inMenu)drawDiver();
   boil=boilT;drawWater();drawSplashFx();boil=0;   // water (and splashes) keep their wiggle
   if(!inMenu)drawEffects();
-  drawLighting();                                 // time-of-day colour + moon/stars
   if(inMenu)drawMenu(st);
   else{
     drawPops();drawHUD();

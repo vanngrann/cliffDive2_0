@@ -21,7 +21,7 @@ function update(dt){
   for(const r of G.ripples)r.t+=dt;G.ripples=G.ripples.filter(r=>r.t<2.6);
   for(const p of G.pops)p.t+=dt;G.pops=G.pops.filter(p=>p.t<2.2);
   for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<f.dur);
-  updateToasts(dt);updateTimeOfDay(dt);
+  updateToasts(dt);
   const standT=Math.max(-4,G.H+0.98*FS-0.8*viewM);
   let target,rate=3;
   if(!['air','enter','score'].includes(G.state))target=standT;

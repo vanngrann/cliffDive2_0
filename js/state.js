@@ -2,9 +2,9 @@
  * Game constants, state, dive setup and scoring.
  */
 /* ---------- game state ---------- */
-const PERFECT_BONUS=10,TRIES=3,FS=2.6,SPIN_START=0.2,SPIN_ACCEL=0.35,SPIN_MAX=1.5,CARD_SPIN_SHARE=0.7,OPEN_W=0,SPIN_COAST=1.8,GRAV=9.8,KICK_X=4.5,KICK_Y=4.2,KICK_DIST=9;
+const PERFECT_BONUS=10,TRIES=3,FS=2.6,SPIN_START=0.3,SPIN_ACCEL=0.55,SPIN_MAX=2.0,CARD_SPIN_SHARE=0.7,OPEN_W=0,SPIN_COAST=1.8,GRAV=9.8,KICK_X=4.5,KICK_Y=4.2,KICK_DIST=9;
 const G={gender:'male',sel:0,level:0,dive:1,points:0,best:0,state:'card',t:0,card:null,cliff:null,H:20,x:0,y:0,vx:0,vy:0,rot:0,tuck:0,tucking:false,open:0,hold:0,rampW:0.2,w:0,res:null,splash:[],ripples:[],pops:[],fx:[],retry:false,run:null,lastWord:''};
-function newRun(){return{dives:0,points:0,perfects:0,streak:0};}
+function newRun(){return{dives:0,points:0,perfectRow:0,streak:0,fails:0};}
 G.run=newRun();
 try{G.best=+localStorage.getItem('doodleDiveBest')||0}catch(e){}
 let camB=0;
@@ -13,7 +13,7 @@ function setupDive(newCard){
   G.cliff=makeCliff(G.H,G.level+1);if(typeof invalidateCliff==="function")invalidateCliff();G.x=-0.35;G.y=G.H+0.98*FS;G.vx=G.vy=0;G.rot=0;G.tuck=0;G.tucking=false;G.open=0;G.hold=0;G.rampW=SPIN_START;G.w=0;
   G.splash=[];G.ripples=[];G.pops=[];G.fx=[];G.state='card';G.t=0;G.res=null;
 }
-function restart(){G.level=0;G.dive=1;G.points=0;G.retry=false;G.card=null;G.run=newRun();G.todP=0;setupDive(true);}
+function restart(){G.level=0;G.dive=1;G.points=0;G.retry=false;G.card=null;G.run=newRun();setupDive(true);}
 setupDive(true);G.state='menu';
 camB=Math.max(-4,G.y-0.8*(H/ppm));
 
