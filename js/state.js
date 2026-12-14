@@ -2,7 +2,7 @@
  * Game constants, state, dive setup and scoring.
  */
 /* ---------- game state ---------- */
-const PERFECT_BONUS=10,TRIES=3,FS=2.6,SPIN_START=0.2,SPIN_ACCEL=0.35,SPIN_MAX=1.5,CARD_SPIN_SHARE=0.7,OPEN_W=0.08,SPIN_COAST=1.8,GRAV=9.8,KICK_X=4.5,KICK_Y=4.2,KICK_DIST=9;
+const PERFECT_BONUS=10,TRIES=3,FS=2.6,SPIN_START=0.2,SPIN_ACCEL=0.35,SPIN_MAX=1.5,CARD_SPIN_SHARE=0.7,OPEN_W=0,SPIN_COAST=1.8,GRAV=9.8,KICK_X=4.5,KICK_Y=4.2,KICK_DIST=9;
 const G={gender:'male',sel:0,level:0,dive:1,points:0,best:0,state:'card',t:0,card:null,cliff:null,H:20,x:0,y:0,vx:0,vy:0,rot:0,tuck:0,tucking:false,open:0,hold:0,rampW:0.2,w:0,res:null,splash:[],ripples:[],pops:[],fx:[],retry:false,run:null,lastWord:''};
 function newRun(){return{dives:0,points:0,perfects:0,streak:0};}
 G.run=newRun();

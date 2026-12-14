@@ -55,7 +55,7 @@ Most gameplay knobs are constants at the top of `js/state.js`:
 | `PERFECT_BONUS` | Bonus points for a perfect 40 (10) |
 | `SPIN_START` / `SPIN_ACCEL` / `SPIN_MAX` | Spin speed while holding (spins per second), how fast it builds, the top speed (1.5) |
 | `SPIN_COAST` | How quickly the spin fades after letting go (lower = longer coast) |
-| `OPEN_W` | Leftover spin speed when fully stretched out |
+| `OPEN_W` | Leftover spin speed when fully stretched out (0: the spin fades to a stop, so a tap adds the same at any height) |
 | `CARD_SPIN_SHARE` | Share of the possible spins a card may ask for (0.7) |
 | `KICK_X` / `KICK_Y` / `KICK_DIST` | Jump-off speed and how far out before dropping straight down |
 
@@ -69,4 +69,3 @@ Elsewhere:
 ## Running
 
 Open `index.html` in any modern browser, or serve the folder (for example `npx serve .` or `python3 -m http.server`). Handwriting fonts load from Google Fonts. Offline, it falls back to a system font.
-"# cliffDive2_0" 
